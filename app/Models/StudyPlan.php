@@ -20,7 +20,7 @@ class StudyPlan extends Model
     /** @use HasFactory<StudyPlanFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['user_id', 'semester_id', 'name'];
 
     /**
@@ -46,7 +46,7 @@ class StudyPlan extends Model
     /**
      * Get the pivot rows of this study plan.
      *
-     * @return HasMany<StudyPlanCourse>
+     * @return HasMany<StudyPlanCourse, $this>
      */
     public function items(): HasMany
     {

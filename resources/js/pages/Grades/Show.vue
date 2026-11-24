@@ -30,43 +30,67 @@ const props = defineProps<{ assessment: Assessment }>();
                     <Link :href="index()">Atpakaļ</Link>
                 </Button>
                 <Button as-child>
-                    <Link :href="AssessmentController.edit.url(props.assessment.id)">Labot</Link>
+                    <Link
+                        :href="
+                            AssessmentController.edit.url(props.assessment.id)
+                        "
+                        >Labot</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
 
-        <dl class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6">
+        <dl
+            class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6"
+        >
             <div>
                 <dt class="text-xs text-muted-foreground">Kurss</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.assessment.course?.name }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.assessment.course?.name }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Veids</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.assessment.assessment_type?.name }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.assessment.assessment_type?.name }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Rezultāts</dt>
                 <dd class="mt-1 text-sm font-medium">
-                    {{ props.assessment.passed !== null && props.assessment.passed !== undefined
-                        ? (props.assessment.passed ? 'Izpildīts' : 'Neizpildīts')
-                        : `${formatScore(props.assessment.score)} / ${formatScore(props.assessment.max_score)}` }}
+                    {{
+                        props.assessment.passed !== null &&
+                        props.assessment.passed !== undefined
+                            ? props.assessment.passed
+                                ? 'Izpildīts'
+                                : 'Neizpildīts'
+                            : `${formatScore(props.assessment.score)} / ${formatScore(props.assessment.max_score)}`
+                    }}
                 </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Termiņš</dt>
-                <dd class="mt-1 text-sm font-medium">{{ formatDateTime(props.assessment.due_at) }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ formatDateTime(props.assessment.due_at) }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Iekļauts vidējā</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.assessment.include_in_average ? 'Jā' : 'Nē' }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.assessment.include_in_average ? 'Jā' : 'Nē' }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Pabeigts</dt>
-                <dd class="mt-1 text-sm font-medium">{{ formatDateTime(props.assessment.completed_at) }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ formatDateTime(props.assessment.completed_at) }}
+                </dd>
             </div>
             <div class="sm:col-span-2">
                 <dt class="text-xs text-muted-foreground">Piezīmes</dt>
-                <dd class="mt-1 whitespace-pre-line text-sm">{{ props.assessment.notes || '—' }}</dd>
+                <dd class="mt-1 text-sm whitespace-pre-line">
+                    {{ props.assessment.notes || '—' }}
+                </dd>
             </div>
         </dl>
     </div>

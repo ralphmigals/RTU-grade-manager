@@ -30,7 +30,11 @@ const props = defineProps<{
 const filters = reactive({ semester: props.filters.semester ?? '' });
 
 function applyFilters(): void {
-    router.get(StatisticsController.index.url(), { ...filters }, { preserveState: true });
+    router.get(
+        StatisticsController.index.url(),
+        { ...filters },
+        { preserveState: true },
+    );
 }
 
 function resetFilters(): void {
@@ -60,46 +64,95 @@ function resultLabel(assessment: Assessment): string {
             description="Vidējais vērtējums tiek rēķināts tikai no punktu atzīmēm, kuras ir iekļautas aprēķinā."
         />
 
-        <form class="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:flex-row sm:items-end" @submit.prevent="applyFilters">
+        <form
+            class="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:flex-row sm:items-end"
+            @submit.prevent="applyFilters"
+        >
             <div class="grid flex-1 gap-2">
-                <label for="semester" class="text-sm font-medium">Semestris</label>
-                <select id="semester" v-model="filters.semester" class="h-9 rounded-md border border-input bg-background px-3 text-sm">
+                <label for="semester" class="text-sm font-medium"
+                    >Semestris</label
+                >
+                <select
+                    id="semester"
+                    v-model="filters.semester"
+                    class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                >
                     <option value="">Visi semestri</option>
-                    <option v-for="semester in props.semesters" :key="semester.id" :value="semester.id">
+                    <option
+                        v-for="semester in props.semesters"
+                        :key="semester.id"
+                        :value="semester.id"
+                    >
                         {{ semester.name }}
                     </option>
                 </select>
             </div>
             <div class="flex gap-2">
                 <Button type="submit">Lietot</Button>
-                <Button type="button" variant="outline" @click="resetFilters">Notīrīt</Button>
+                <Button type="button" variant="outline" @click="resetFilters"
+                    >Notīrīt</Button
+                >
             </div>
         </form>
 
         <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Vidējā atzīme" :value="props.statistics.average === null ? null : `${formatScore(props.statistics.average)} %`" />
-            <StatCard label="Vidējā pēc kredītiem" :value="props.statistics.weighted_average === null ? null : `${formatScore(props.statistics.weighted_average)} %`" />
-            <StatCard label="Vērtējumi" :value="`${props.statistics.graded} / ${props.statistics.total}`" />
-            <StatCard label="Neiekļautie" :value="props.statistics.excluded" hint="Piemēram, ieskaites bez punktiem" />
+            <StatCard
+                label="Vidējā atzīme"
+                :value="
+                    props.statistics.average === null
+                        ? null
+                        : `${formatScore(props.statistics.average)} %`
+                "
+            />
+            <StatCard
+                label="Vidējā pēc kredītiem"
+                :value="
+                    props.statistics.weighted_average === null
+                        ? null
+                        : `${formatScore(props.statistics.weighted_average)} %`
+                "
+            />
+            <StatCard
+                label="Vērtējumi"
+                :value="`${props.statistics.graded} / ${props.statistics.total}`"
+            />
+            <StatCard
+                label="Neiekļautie"
+                :value="props.statistics.excluded"
+                hint="Piemēram, ieskaites bez punktiem"
+            />
         </section>
 
         <section class="grid gap-4 lg:grid-cols-2">
-            <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5">
-                <h2 class="mb-4 text-base font-semibold">Pa vērtējuma veidiem</h2>
+            <div
+                class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5"
+            >
+                <h2 class="mb-4 text-base font-semibold">
+                    Pa vērtējuma veidiem
+                </h2>
                 <StatisticsBars :groups="props.statistics.by_type" />
             </div>
-            <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5">
+            <div
+                class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5"
+            >
                 <h2 class="mb-4 text-base font-semibold">Pa kursiem</h2>
                 <StatisticsBars :groups="props.statistics.by_course" />
             </div>
         </section>
 
-        <section class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5">
+        <section
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5"
+        >
             <h2 class="mb-4 text-base font-semibold">Pēdējie vērtējumi</h2>
-            <EmptyState v-if="props.assessments.length === 0" title="Nav datu izvēlētajam filtram" />
+            <EmptyState
+                v-if="props.assessments.length === 0"
+                title="Nav datu izvēlētajam filtram"
+            />
             <div v-else class="overflow-x-auto">
                 <table class="w-full min-w-[600px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-3 py-2">Nosaukums</th>
                             <th class="px-3 py-2">Kurss</th>
@@ -108,11 +161,22 @@ function resultLabel(assessment: Assessment): string {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="assessment in props.assessments" :key="assessment.id">
-                            <td class="px-3 py-2 font-medium">{{ assessment.title }}</td>
-                            <td class="px-3 py-2">{{ assessment.course?.code }}</td>
-                            <td class="px-3 py-2 text-muted-foreground">{{ formatDateTime(assessment.due_at) }}</td>
-                            <td class="px-3 py-2">{{ resultLabel(assessment) }}</td>
+                        <tr
+                            v-for="assessment in props.assessments"
+                            :key="assessment.id"
+                        >
+                            <td class="px-3 py-2 font-medium">
+                                {{ assessment.title }}
+                            </td>
+                            <td class="px-3 py-2">
+                                {{ assessment.course?.code }}
+                            </td>
+                            <td class="px-3 py-2 text-muted-foreground">
+                                {{ formatDateTime(assessment.due_at) }}
+                            </td>
+                            <td class="px-3 py-2">
+                                {{ resultLabel(assessment) }}
+                            </td>
                         </tr>
                     </tbody>
                 </table>

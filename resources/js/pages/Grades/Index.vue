@@ -41,7 +41,11 @@ const filters = reactive({
 });
 
 function applyFilters(): void {
-    router.get(AssessmentController.index.url(), { ...filters }, { preserveState: true });
+    router.get(
+        AssessmentController.index.url(),
+        { ...filters },
+        { preserveState: true },
+    );
 }
 
 function resetFilters(): void {
@@ -89,23 +93,47 @@ function resultLabel(assessment: Assessment): string {
             class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5"
             @submit.prevent="applyFilters"
         >
-            <Input v-model="filters.search" placeholder="Meklēt pēc nosaukuma" aria-label="Meklēt" />
+            <Input
+                v-model="filters.search"
+                placeholder="Meklēt pēc nosaukuma"
+                aria-label="Meklēt"
+            />
 
-            <select v-model="filters.course" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Kurss">
+            <select
+                v-model="filters.course"
+                class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                aria-label="Kurss"
+            >
                 <option value="">Visi kursi</option>
-                <option v-for="course in props.courses" :key="course.id" :value="course.id">
+                <option
+                    v-for="course in props.courses"
+                    :key="course.id"
+                    :value="course.id"
+                >
                     {{ course.code }} — {{ course.name }}
                 </option>
             </select>
 
-            <select v-model="filters.type" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Veids">
+            <select
+                v-model="filters.type"
+                class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                aria-label="Veids"
+            >
                 <option value="">Visi veidi</option>
-                <option v-for="type in props.types" :key="type.id" :value="type.id">
+                <option
+                    v-for="type in props.types"
+                    :key="type.id"
+                    :value="type.id"
+                >
                     {{ type.name }}
                 </option>
             </select>
 
-            <select v-model="filters.status" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Statuss">
+            <select
+                v-model="filters.status"
+                class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                aria-label="Statuss"
+            >
                 <option value="">Jebkurš statuss</option>
                 <option value="pending">Vēl nav vērtēts</option>
                 <option value="completed">Vērtēts</option>
@@ -113,7 +141,9 @@ function resultLabel(assessment: Assessment): string {
 
             <div class="flex gap-2">
                 <Button type="submit" class="flex-1">Lietot filtrus</Button>
-                <Button type="button" variant="outline" @click="resetFilters">Notīrīt</Button>
+                <Button type="button" variant="outline" @click="resetFilters"
+                    >Notīrīt</Button
+                >
             </div>
         </form>
 
@@ -126,7 +156,9 @@ function resultLabel(assessment: Assessment): string {
 
             <div v-else class="overflow-x-auto">
                 <table class="w-full min-w-[760px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs tracking-wide text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Nosaukums</th>
                             <th class="px-4 py-3">Kurss</th>
@@ -137,18 +169,44 @@ function resultLabel(assessment: Assessment): string {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="assessment in props.assessments.data" :key="assessment.id" class="hover:bg-muted/40">
-                            <td class="px-4 py-3 font-medium">{{ assessment.title }}</td>
-                            <td class="px-4 py-3 text-muted-foreground">{{ assessment.course?.code }}</td>
-                            <td class="px-4 py-3">{{ assessment.assessment_type?.name }}</td>
-                            <td class="px-4 py-3 text-muted-foreground">{{ formatDateTime(assessment.due_at) }}</td>
-                            <td class="px-4 py-3">{{ resultLabel(assessment) }}</td>
+                        <tr
+                            v-for="assessment in props.assessments.data"
+                            :key="assessment.id"
+                            class="hover:bg-muted/40"
+                        >
+                            <td class="px-4 py-3 font-medium">
+                                {{ assessment.title }}
+                            </td>
+                            <td class="px-4 py-3 text-muted-foreground">
+                                {{ assessment.course?.code }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ assessment.assessment_type?.name }}
+                            </td>
+                            <td class="px-4 py-3 text-muted-foreground">
+                                {{ formatDateTime(assessment.due_at) }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ resultLabel(assessment) }}
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-1">
                                     <Button as-child variant="ghost" size="sm">
-                                        <Link :href="AssessmentController.edit.url(assessment.id)">Labot</Link>
+                                        <Link
+                                            :href="
+                                                AssessmentController.edit.url(
+                                                    assessment.id,
+                                                )
+                                            "
+                                            >Labot</Link
+                                        >
                                     </Button>
-                                    <Button variant="ghost" size="sm" @click="removeAssessment(assessment)">Dzēst</Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        @click="removeAssessment(assessment)"
+                                        >Dzēst</Button
+                                    >
                                 </div>
                             </td>
                         </tr>
@@ -157,14 +215,19 @@ function resultLabel(assessment: Assessment): string {
             </div>
         </div>
 
-        <div v-if="props.assessments.last_page > 1" class="flex flex-wrap gap-2">
+        <div
+            v-if="props.assessments.last_page > 1"
+            class="flex flex-wrap gap-2"
+        >
             <Link
                 v-for="link in props.assessments.links"
                 :key="link.label"
                 :href="link.url ?? ''"
                 :class="[
                     'rounded-md border px-3 py-1.5 text-sm',
-                    link.active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
+                    link.active
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card',
                     !link.url ? 'pointer-events-none opacity-50' : '',
                 ]"
                 v-html="link.label"

@@ -10,7 +10,12 @@ import PageHeading from '@/components/PageHeading.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatDateTime } from '@/lib/format';
-import type { CalendarEvent, CalendarSource, CalendarSourceType, Paginated } from '@/types';
+import type {
+    CalendarEvent,
+    CalendarSource,
+    CalendarSourceType,
+    Paginated,
+} from '@/types';
 
 defineOptions({
     layout: {
@@ -41,7 +46,11 @@ const importForm = useForm({
 });
 
 function applyFilters(): void {
-    router.get(CalendarController.index.url(), { ...filters }, { preserveState: true });
+    router.get(
+        CalendarController.index.url(),
+        { ...filters },
+        { preserveState: true },
+    );
 }
 
 function resetFilters(): void {
@@ -88,23 +97,38 @@ function removeEvent(event: CalendarEvent): void {
                 <h2 class="text-base font-semibold">Importēt kalendāru</h2>
 
                 <div class="grid gap-2">
-                    <label for="calendar_file" class="text-sm font-medium">ICS fails</label>
+                    <label for="calendar_file" class="text-sm font-medium"
+                        >ICS fails</label
+                    >
                     <Input
                         id="calendar_file"
                         ref="fileInput"
                         type="file"
                         accept=".ics,text/calendar"
                         required
-                        @change="importForm.calendar_file = ($event.target as HTMLInputElement).files?.[0] ?? null"
+                        @change="
+                            importForm.calendar_file =
+                                ($event.target as HTMLInputElement)
+                                    .files?.[0] ?? null
+                        "
                     />
-                    <p v-if="importForm.errors.calendar_file" class="text-xs text-destructive">
+                    <p
+                        v-if="importForm.errors.calendar_file"
+                        class="text-xs text-destructive"
+                    >
                         {{ importForm.errors.calendar_file }}
                     </p>
                 </div>
 
                 <div class="grid gap-2">
-                    <label for="source_type" class="text-sm font-medium">Avots</label>
-                    <select id="source_type" v-model="importForm.source_type" class="h-9 rounded-md border border-input bg-background px-3 text-sm">
+                    <label for="source_type" class="text-sm font-medium"
+                        >Avots</label
+                    >
+                    <select
+                        id="source_type"
+                        v-model="importForm.source_type"
+                        class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                    >
                         <option value="ics">ICS fails</option>
                         <option value="apple">iPhone kalendārs</option>
                         <option value="google">Google kalendārs</option>
@@ -112,11 +136,19 @@ function removeEvent(event: CalendarEvent): void {
                 </div>
 
                 <div class="grid gap-2">
-                    <label for="source_name" class="text-sm font-medium">Nosaukums</label>
-                    <Input id="source_name" v-model="importForm.name" placeholder="RTU 2026/27" />
+                    <label for="source_name" class="text-sm font-medium"
+                        >Nosaukums</label
+                    >
+                    <Input
+                        id="source_name"
+                        v-model="importForm.name"
+                        placeholder="RTU 2026/27"
+                    />
                 </div>
 
-                <Button type="submit" :disabled="importForm.processing">Importēt</Button>
+                <Button type="submit" :disabled="importForm.processing"
+                    >Importēt</Button
+                >
             </form>
 
             <form
@@ -124,17 +156,34 @@ function removeEvent(event: CalendarEvent): void {
                 @submit.prevent="applyFilters"
             >
                 <div class="grid gap-3 sm:grid-cols-2">
-                    <Input v-model="filters.search" placeholder="Meklēt notikumu" aria-label="Meklēt" />
-                    <select v-model="filters.source" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Kalendāra avots">
+                    <Input
+                        v-model="filters.search"
+                        placeholder="Meklēt notikumu"
+                        aria-label="Meklēt"
+                    />
+                    <select
+                        v-model="filters.source"
+                        class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                        aria-label="Kalendāra avots"
+                    >
                         <option value="">Visi avoti</option>
-                        <option v-for="source in props.sources" :key="source.id" :value="source.id">
+                        <option
+                            v-for="source in props.sources"
+                            :key="source.id"
+                            :value="source.id"
+                        >
                             {{ source.name }}
                         </option>
                     </select>
                 </div>
                 <div class="flex gap-2 sm:justify-end">
                     <Button type="submit">Lietot filtrus</Button>
-                    <Button type="button" variant="outline" @click="resetFilters">Notīrīt</Button>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        @click="resetFilters"
+                        >Notīrīt</Button
+                    >
                 </div>
             </form>
         </section>
@@ -153,17 +202,30 @@ function removeEvent(event: CalendarEvent): void {
                     class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-medium">{{ event.title }}</p>
-                        <p class="text-xs text-muted-foreground">
-                            {{ formatDateTime(event.starts_at) }} — {{ formatDateTime(event.ends_at) }}
+                        <p class="truncate text-sm font-medium">
+                            {{ event.title }}
                         </p>
-                        <p v-if="event.location" class="text-xs text-muted-foreground">{{ event.location }}</p>
+                        <p class="text-xs text-muted-foreground">
+                            {{ formatDateTime(event.starts_at) }} —
+                            {{ formatDateTime(event.ends_at) }}
+                        </p>
+                        <p
+                            v-if="event.location"
+                            class="text-xs text-muted-foreground"
+                        >
+                            {{ event.location }}
+                        </p>
                         <p class="text-xs text-muted-foreground">
                             {{ event.calendar_source?.name ?? 'Bez avota' }}
                         </p>
                     </div>
                     <div class="flex justify-end gap-1">
-                        <Button variant="ghost" size="sm" @click="removeEvent(event)">Dzēst</Button>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            @click="removeEvent(event)"
+                            >Dzēst</Button
+                        >
                     </div>
                 </div>
             </div>
@@ -176,7 +238,9 @@ function removeEvent(event: CalendarEvent): void {
                 :href="link.url ?? ''"
                 :class="[
                     'rounded-md border px-3 py-1.5 text-sm',
-                    link.active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
+                    link.active
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card',
                     !link.url ? 'pointer-events-none opacity-50' : '',
                 ]"
                 v-html="link.label"

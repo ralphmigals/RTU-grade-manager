@@ -35,7 +35,11 @@ const props = defineProps<{
 const filters = reactive({ search: props.filters.search ?? '' });
 
 function applyFilters(): void {
-    router.get(UserController.index.url(), { ...filters }, { preserveState: true });
+    router.get(
+        UserController.index.url(),
+        { ...filters },
+        { preserveState: true },
+    );
 }
 
 function resetFilters(): void {
@@ -50,20 +54,34 @@ function resetFilters(): void {
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <FlashMessage />
 
-        <PageHeading title="Lietotāji" description="Visi reģistrētie RTU studenti un administratori." />
+        <PageHeading
+            title="Lietotāji"
+            description="Visi reģistrētie RTU studenti un administratori."
+        />
 
-        <form class="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:flex-row" @submit.prevent="applyFilters">
-            <Input v-model="filters.search" placeholder="Meklēt vārdu vai e-pastu" aria-label="Meklēt" />
+        <form
+            class="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:flex-row"
+            @submit.prevent="applyFilters"
+        >
+            <Input
+                v-model="filters.search"
+                placeholder="Meklēt vārdu vai e-pastu"
+                aria-label="Meklēt"
+            />
             <div class="flex gap-2">
                 <Button type="submit">Meklēt</Button>
-                <Button type="button" variant="outline" @click="resetFilters">Notīrīt</Button>
+                <Button type="button" variant="outline" @click="resetFilters"
+                    >Notīrīt</Button
+                >
             </div>
         </form>
 
         <div class="rounded-xl border border-border/70 bg-card shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[680px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Vārds</th>
                             <th class="px-4 py-3">E-pasts</th>
@@ -74,13 +92,29 @@ function resetFilters(): void {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="user in props.users.data" :key="user.id" class="hover:bg-muted/40">
-                            <td class="px-4 py-3 font-medium">{{ user.name }}</td>
-                            <td class="px-4 py-3 text-muted-foreground">{{ user.email }}</td>
-                            <td class="px-4 py-3">{{ user.role?.label ?? '—' }}</td>
-                            <td class="px-4 py-3">{{ user.courses_count ?? 0 }}</td>
-                            <td class="px-4 py-3">{{ user.assessments_count ?? 0 }}</td>
-                            <td class="px-4 py-3">{{ user.tasks_count ?? 0 }}</td>
+                        <tr
+                            v-for="user in props.users.data"
+                            :key="user.id"
+                            class="hover:bg-muted/40"
+                        >
+                            <td class="px-4 py-3 font-medium">
+                                {{ user.name }}
+                            </td>
+                            <td class="px-4 py-3 text-muted-foreground">
+                                {{ user.email }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ user.role?.label ?? '—' }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ user.courses_count ?? 0 }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ user.assessments_count ?? 0 }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ user.tasks_count ?? 0 }}
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -94,7 +128,9 @@ function resetFilters(): void {
                 :href="link.url ?? ''"
                 :class="[
                     'rounded-md border px-3 py-1.5 text-sm',
-                    link.active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
+                    link.active
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card',
                     !link.url ? 'pointer-events-none opacity-50' : '',
                 ]"
                 v-html="link.label"

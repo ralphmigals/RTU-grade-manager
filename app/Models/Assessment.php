@@ -29,7 +29,7 @@ class Assessment extends Model
     /** @use HasFactory<AssessmentFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'user_id',
         'course_id',
@@ -44,7 +44,7 @@ class Assessment extends Model
         'completed_at',
     ];
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $appends = ['percentage'];
 
     /**
@@ -109,7 +109,7 @@ class Assessment extends Model
     /**
      * Get the homework tasks linked to this assessment.
      *
-     * @return HasMany<Task>
+     * @return HasMany<Task, $this>
      */
     public function tasks(): HasMany
     {

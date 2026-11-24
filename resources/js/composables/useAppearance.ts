@@ -11,7 +11,10 @@ export type UseAppearanceReturn = {
 };
 
 const isAppearance = (value: string | null): value is Appearance =>
-    value === 'light' || value === 'dark' || value === 'system' || value === 'rtu';
+    value === 'light' ||
+    value === 'dark' ||
+    value === 'system' ||
+    value === 'rtu';
 
 export function updateTheme(value: Appearance): void {
     if (typeof window === 'undefined') {

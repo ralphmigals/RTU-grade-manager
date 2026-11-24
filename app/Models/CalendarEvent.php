@@ -26,7 +26,7 @@ class CalendarEvent extends Model
     /** @use HasFactory<CalendarEventFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'user_id',
         'calendar_source_id',

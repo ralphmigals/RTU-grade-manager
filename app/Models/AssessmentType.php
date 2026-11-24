@@ -20,7 +20,7 @@ class AssessmentType extends Model
     /** @use HasFactory<AssessmentTypeFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['name', 'slug', 'grading_mode', 'sort_order'];
 
     /**
@@ -39,7 +39,7 @@ class AssessmentType extends Model
     /**
      * Get the assessments using this type.
      *
-     * @return HasMany<Assessment>
+     * @return HasMany<Assessment, $this>
      */
     public function assessments(): HasMany
     {

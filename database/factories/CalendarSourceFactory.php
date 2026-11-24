@@ -21,7 +21,7 @@ class CalendarSourceFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'name' => fake()->words(2, true).' kalendārs',
+            'name' => fake()->sentence(2).' kalendārs',
             'source_type' => fake()->randomElement(CalendarSourceType::cases()),
             'imported_at' => now(),
         ];

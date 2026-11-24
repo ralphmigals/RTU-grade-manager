@@ -37,7 +37,9 @@ function toggleCourse(courseId: number, checked: boolean): void {
     if (checked) {
         form.courses.push({
             course_id: courseId,
-            planned_credits: props.availableCourses.find((course) => course.id === courseId)?.credits ?? 6,
+            planned_credits:
+                props.availableCourses.find((course) => course.id === courseId)
+                    ?.credits ?? 6,
             status: 'planned',
         });
 
@@ -47,10 +49,16 @@ function toggleCourse(courseId: number, checked: boolean): void {
     form.courses = form.courses.filter((item) => item.course_id !== courseId);
 }
 
-function updateCourse(courseId: number, field: 'planned_credits' | 'status', event: Event): void {
-    const item = form.courses.find((candidate) => candidate.course_id === courseId);
+function updateCourse(
+    courseId: number,
+    field: 'planned_credits' | 'status',
+    event: Event,
+): void {
+    const item = form.courses.find(
+        (candidate) => candidate.course_id === courseId,
+    );
 
-    if (! item) {
+    if (!item) {
         return;
     }
 
@@ -81,7 +89,12 @@ function submit(): void {
         <div class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-2">
                 <Label for="name">Plāna nosaukums</Label>
-                <Input id="name" v-model="form.name" placeholder="1. semestra mācību plāns" required />
+                <Input
+                    id="name"
+                    v-model="form.name"
+                    placeholder="1. semestra mācību plāns"
+                    required
+                />
                 <InputError :message="form.errors.name" />
             </div>
 
@@ -93,7 +106,11 @@ function submit(): void {
                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm"
                 >
                     <option value="">Bez semestra</option>
-                    <option v-for="semester in semesters" :key="semester.id" :value="semester.id">
+                    <option
+                        v-for="semester in semesters"
+                        :key="semester.id"
+                        :value="semester.id"
+                    >
                         {{ semester.name }}
                     </option>
                 </select>
@@ -114,29 +131,51 @@ function submit(): void {
                             type="checkbox"
                             class="rounded border-input"
                             :checked="selectedCourse(course.id) !== undefined"
-                            @change="toggleCourse(course.id, ($event.target as HTMLInputElement).checked)"
+                            @change="
+                                toggleCourse(
+                                    course.id,
+                                    ($event.target as HTMLInputElement).checked,
+                                )
+                            "
                         />
                         {{ course.code }} — {{ course.name }}
                     </label>
 
-                    <div v-if="selectedCourse(course.id)" class="mt-3 grid grid-cols-2 gap-2">
+                    <div
+                        v-if="selectedCourse(course.id)"
+                        class="mt-3 grid grid-cols-2 gap-2"
+                    >
                         <div>
-                            <span class="text-xs text-muted-foreground">Kredīti</span>
+                            <span class="text-xs text-muted-foreground"
+                                >Kredīti</span
+                            >
                             <Input
-                                :value="selectedCourse(course.id)?.planned_credits"
+                                :value="
+                                    selectedCourse(course.id)?.planned_credits
+                                "
                                 type="number"
                                 min="1"
                                 max="60"
                                 class="mt-1 h-8"
-                                @input="updateCourse(course.id, 'planned_credits', $event)"
+                                @input="
+                                    updateCourse(
+                                        course.id,
+                                        'planned_credits',
+                                        $event,
+                                    )
+                                "
                             />
                         </div>
                         <div>
-                            <span class="text-xs text-muted-foreground">Statuss</span>
+                            <span class="text-xs text-muted-foreground"
+                                >Statuss</span
+                            >
                             <select
                                 :value="selectedCourse(course.id)?.status"
                                 class="mt-1 flex h-8 w-full rounded-md border border-input bg-background px-2 text-sm"
-                                @change="updateCourse(course.id, 'status', $event)"
+                                @change="
+                                    updateCourse(course.id, 'status', $event)
+                                "
                             >
                                 <option value="planned">Plānots</option>
                                 <option value="in_progress">Processā</option>

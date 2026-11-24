@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateStudyPlanRequest;
 use App\Models\Course;
 use App\Models\Semester;
 use App\Models\StudyPlan;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -41,7 +42,7 @@ class StudyPlanController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreStudyPlanRequest $request)
+    public function store(StoreStudyPlanRequest $request): RedirectResponse
     {
         $validated = $request->validated();
         $plan = StudyPlan::create([
@@ -85,7 +86,7 @@ class StudyPlanController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateStudyPlanRequest $request, StudyPlan $studyPlan)
+    public function update(UpdateStudyPlanRequest $request, StudyPlan $studyPlan): RedirectResponse
     {
         $this->authorize('update', $studyPlan);
 
@@ -103,7 +104,7 @@ class StudyPlanController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(StudyPlan $studyPlan)
+    public function destroy(StudyPlan $studyPlan): RedirectResponse
     {
         $this->authorize('delete', $studyPlan);
 
@@ -117,7 +118,9 @@ class StudyPlanController extends Controller
      */
     private function syncCourses(Request $request, StudyPlan $studyPlan): void
     {
-        $courses = collect($request->input('courses', []))
+        /** @var array<int, array{course_id?: int|string|null, planned_credits?: int|string|null, status?: string|null}> $coursesInput */
+        $coursesInput = $request->input('courses', []);
+        $courses = collect($coursesInput)
             ->pluck('course_id')
             ->filter()
             ->all();
@@ -126,10 +129,10 @@ class StudyPlanController extends Controller
             ->whereIn('id', $courses)
             ->pluck('id');
 
-        $payload = collect($request->input('courses', []))
-            ->filter(fn ($item): bool => $ownedCourseIds->contains($item['course_id'] ?? null))
+        $payload = collect($coursesInput)
+            ->filter(fn (array $item): bool => isset($item['course_id']) && $ownedCourseIds->contains($item['course_id']))
             ->mapWithKeys(fn (array $item): array => [
-                $item['course_id'] => [
+                (int) $item['course_id'] => [
                     'planned_credits' => (int) ($item['planned_credits'] ?? 0),
                     'status' => $item['status'] ?? 'planned',
                 ],

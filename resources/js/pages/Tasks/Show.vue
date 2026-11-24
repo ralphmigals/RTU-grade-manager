@@ -30,31 +30,45 @@ const props = defineProps<{ task: Task }>();
                     <Link :href="index()">Atpakaļ</Link>
                 </Button>
                 <Button as-child>
-                    <Link :href="TaskController.edit.url(props.task.id)">Labot</Link>
+                    <Link :href="TaskController.edit.url(props.task.id)"
+                        >Labot</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
 
-        <dl class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6">
+        <dl
+            class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6"
+        >
             <div>
                 <dt class="text-xs text-muted-foreground">Kurss</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.task.course?.name }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.task.course?.name }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Termiņš</dt>
-                <dd class="mt-1 text-sm font-medium">{{ formatDateTime(props.task.due_at) }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ formatDateTime(props.task.due_at) }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Statuss</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.task.status }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.task.status }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Prioritāte</dt>
-                <dd class="mt-1 text-sm font-medium">{{ props.task.priority }}</dd>
+                <dd class="mt-1 text-sm font-medium">
+                    {{ props.task.priority }}
+                </dd>
             </div>
             <div class="sm:col-span-2">
                 <dt class="text-xs text-muted-foreground">Apraksts</dt>
-                <dd class="mt-1 whitespace-pre-line text-sm">{{ props.task.description || '—' }}</dd>
+                <dd class="mt-1 text-sm whitespace-pre-line">
+                    {{ props.task.description || '—' }}
+                </dd>
             </div>
         </dl>
     </div>

@@ -23,7 +23,8 @@ const form = useForm({
     score: props.assessment?.score ?? '',
     max_score: props.assessment?.max_score ?? '',
     passed:
-        props.assessment?.passed === null || props.assessment?.passed === undefined
+        props.assessment?.passed === null ||
+        props.assessment?.passed === undefined
             ? ''
             : props.assessment.passed
               ? '1'
@@ -71,7 +72,11 @@ function submit(): void {
                 required
             >
                 <option value="" disabled>Izvēlies kursu</option>
-                <option v-for="course in courses" :key="course.id" :value="course.id">
+                <option
+                    v-for="course in courses"
+                    :key="course.id"
+                    :value="course.id"
+                >
                     {{ course.code }} — {{ course.name }}
                 </option>
             </select>
@@ -96,7 +101,12 @@ function submit(): void {
 
         <div class="grid gap-2">
             <Label for="title">Nosaukums</Label>
-            <Input id="title" v-model="form.title" placeholder="1. kontroldarbs" required />
+            <Input
+                id="title"
+                v-model="form.title"
+                placeholder="1. kontroldarbs"
+                required
+            />
             <InputError :message="form.errors.title" />
         </div>
 
@@ -106,17 +116,23 @@ function submit(): void {
             <InputError :message="form.errors.due_at" />
         </div>
 
-        <div v-if="selectedType?.grading_mode === 'pass_fail'" class="grid gap-2">
+        <div
+            v-if="selectedType?.grading_mode === 'pass_fail'"
+            class="grid gap-2"
+        >
             <Label>Ieskaites rezultāts</Label>
             <div class="flex gap-4">
                 <label class="flex items-center gap-2 text-sm">
-                    <input v-model="form.passed" type="radio" value="1" /> Izpildīts
+                    <input v-model="form.passed" type="radio" value="1" />
+                    Izpildīts
                 </label>
                 <label class="flex items-center gap-2 text-sm">
-                    <input v-model="form.passed" type="radio" value="0" /> Neizpildīts
+                    <input v-model="form.passed" type="radio" value="0" />
+                    Neizpildīts
                 </label>
                 <label class="flex items-center gap-2 text-sm">
-                    <input v-model="form.passed" type="radio" value="" /> Vēl nav
+                    <input v-model="form.passed" type="radio" value="" /> Vēl
+                    nav
                 </label>
             </div>
             <InputError :message="form.errors.passed" />
@@ -125,24 +141,46 @@ function submit(): void {
         <div v-else class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-2">
                 <Label for="score">Iegūtā atzīme</Label>
-                <Input id="score" v-model="form.score" type="number" min="0" step="0.01" placeholder="8.5" />
+                <Input
+                    id="score"
+                    v-model="form.score"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="8.5"
+                />
                 <InputError :message="form.errors.score" />
             </div>
             <div class="grid gap-2">
                 <Label for="max_score">Maksimums</Label>
-                <Input id="max_score" v-model="form.max_score" type="number" min="0.01" step="0.01" placeholder="10" />
+                <Input
+                    id="max_score"
+                    v-model="form.max_score"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="10"
+                />
                 <InputError :message="form.errors.max_score" />
             </div>
         </div>
 
         <div class="grid gap-2">
             <Label for="completed_at">Pabeigts</Label>
-            <Input id="completed_at" v-model="form.completed_at" type="datetime-local" />
+            <Input
+                id="completed_at"
+                v-model="form.completed_at"
+                type="datetime-local"
+            />
             <InputError :message="form.errors.completed_at" />
         </div>
 
         <label class="flex items-center gap-2 text-sm">
-            <input v-model="form.include_in_average" type="checkbox" class="rounded border-input" />
+            <input
+                v-model="form.include_in_average"
+                type="checkbox"
+                class="rounded border-input"
+            />
             Iekļaut vidējā vērtējuma aprēķinā
         </label>
         <InputError :message="form.errors.include_in_average" />

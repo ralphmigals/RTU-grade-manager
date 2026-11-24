@@ -7,6 +7,7 @@ use App\Http\Requests\ImportCalendarRequest;
 use App\Models\CalendarEvent;
 use App\Models\CalendarSource;
 use App\Services\CalendarImporter;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -36,9 +37,9 @@ class CalendarController extends Controller
     /**
      * Import an ICS file exported from Google or Apple Calendar.
      */
-    public function import(ImportCalendarRequest $request, CalendarImporter $importer)
+    public function import(ImportCalendarRequest $request, CalendarImporter $importer): RedirectResponse
     {
-        $contents = $request->file('calendar_file')->get();
+        $contents = (string) $request->file('calendar_file')->get();
 
         if (! str_contains(strtoupper($contents), 'BEGIN:VCALENDAR')) {
             return redirect()->back()->withErrors([
@@ -90,7 +91,7 @@ class CalendarController extends Controller
     /**
      * Remove a single calendar event.
      */
-    public function destroyEvent(CalendarEvent $calendarEvent)
+    public function destroyEvent(CalendarEvent $calendarEvent): RedirectResponse
     {
         $this->authorize('delete', $calendarEvent);
 

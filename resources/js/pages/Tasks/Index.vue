@@ -34,7 +34,11 @@ const filters = reactive({
 });
 
 function applyFilters(): void {
-    router.get(TaskController.index.url(), { ...filters }, { preserveState: true });
+    router.get(
+        TaskController.index.url(),
+        { ...filters },
+        { preserveState: true },
+    );
 }
 
 function resetFilters(): void {
@@ -49,14 +53,18 @@ function removeTask(task: Task): void {
 }
 
 function toggleDone(task: Task): void {
-    router.patch(TaskController.update.url(task.id), {
-        course_id: task.course?.id,
-        title: task.title,
-        description: task.description ?? '',
-        due_at: task.due_at,
-        status: task.status === 'done' ? 'todo' : 'done',
-        priority: task.priority,
-    }, { preserveScroll: true });
+    router.patch(
+        TaskController.update.url(task.id),
+        {
+            course_id: task.course?.id,
+            title: task.title,
+            description: task.description ?? '',
+            due_at: task.due_at,
+            status: task.status === 'done' ? 'todo' : 'done',
+            priority: task.priority,
+        },
+        { preserveScroll: true },
+    );
 }
 
 const statusLabels: Record<string, string> = {
@@ -72,7 +80,10 @@ const statusLabels: Record<string, string> = {
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <FlashMessage />
 
-        <PageHeading title="Mājasdarbi" description="Seko līdzi uzdevumiem, termiņiem un prioritātēm.">
+        <PageHeading
+            title="Mājasdarbi"
+            description="Seko līdzi uzdevumiem, termiņiem un prioritātēm."
+        >
             <template #actions>
                 <Button as-child>
                     <Link :href="create()">Pievienot uzdevumu</Link>
@@ -84,14 +95,30 @@ const statusLabels: Record<string, string> = {
             class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-4"
             @submit.prevent="applyFilters"
         >
-            <Input v-model="filters.search" placeholder="Meklēt uzdevumu" aria-label="Meklēt" />
-            <select v-model="filters.course" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Kurss">
+            <Input
+                v-model="filters.search"
+                placeholder="Meklēt uzdevumu"
+                aria-label="Meklēt"
+            />
+            <select
+                v-model="filters.course"
+                class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                aria-label="Kurss"
+            >
                 <option value="">Visi kursi</option>
-                <option v-for="course in props.courses" :key="course.id" :value="course.id">
+                <option
+                    v-for="course in props.courses"
+                    :key="course.id"
+                    :value="course.id"
+                >
                     {{ course.code }} — {{ course.name }}
                 </option>
             </select>
-            <select v-model="filters.status" class="h-9 rounded-md border border-input bg-background px-3 text-sm" aria-label="Statuss">
+            <select
+                v-model="filters.status"
+                class="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                aria-label="Statuss"
+            >
                 <option value="">Jebkurš statuss</option>
                 <option value="todo">Jādara</option>
                 <option value="in_progress">Processā</option>
@@ -99,7 +126,9 @@ const statusLabels: Record<string, string> = {
             </select>
             <div class="flex gap-2">
                 <Button type="submit" class="flex-1">Lietot filtrus</Button>
-                <Button type="button" variant="outline" @click="resetFilters">Notīrīt</Button>
+                <Button type="button" variant="outline" @click="resetFilters"
+                    >Notīrīt</Button
+                >
             </div>
         </form>
 
@@ -121,27 +150,48 @@ const statusLabels: Record<string, string> = {
                             type="checkbox"
                             class="mt-1 size-4 rounded border-input"
                             :checked="task.status === 'done'"
-                            :aria-label="task.status === 'done' ? 'Atzīmēt kā jādara' : 'Atzīmēt kā pabeigtu'"
+                            :aria-label="
+                                task.status === 'done'
+                                    ? 'Atzīmēt kā jādara'
+                                    : 'Atzīmēt kā pabeigtu'
+                            "
                             @change="toggleDone(task)"
                         />
                         <div class="min-w-0">
-                            <p class="truncate text-sm font-medium" :class="task.status === 'done' ? 'text-muted-foreground line-through' : ''">
+                            <p
+                                class="truncate text-sm font-medium"
+                                :class="
+                                    task.status === 'done'
+                                        ? 'text-muted-foreground line-through'
+                                        : ''
+                                "
+                            >
                                 {{ task.title }}
                             </p>
                             <p class="text-xs text-muted-foreground">
-                                {{ task.course?.code }} · {{ formatDateTime(task.due_at) }} ·
+                                {{ task.course?.code }} ·
+                                {{ formatDateTime(task.due_at) }} ·
                                 {{ statusLabels[task.status] }}
                             </p>
                         </div>
                     </div>
                     <div class="flex justify-end gap-1">
                         <Button as-child variant="ghost" size="sm">
-                            <Link :href="TaskController.show.url(task.id)">Skatīt</Link>
+                            <Link :href="TaskController.show.url(task.id)"
+                                >Skatīt</Link
+                            >
                         </Button>
                         <Button as-child variant="ghost" size="sm">
-                            <Link :href="TaskController.edit.url(task.id)">Labot</Link>
+                            <Link :href="TaskController.edit.url(task.id)"
+                                >Labot</Link
+                            >
                         </Button>
-                        <Button variant="ghost" size="sm" @click="removeTask(task)">Dzēst</Button>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            @click="removeTask(task)"
+                            >Dzēst</Button
+                        >
                     </div>
                 </div>
             </div>
@@ -154,7 +204,9 @@ const statusLabels: Record<string, string> = {
                 :href="link.url ?? ''"
                 :class="[
                     'rounded-md border px-3 py-1.5 text-sm',
-                    link.active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
+                    link.active
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card',
                     !link.url ? 'pointer-events-none opacity-50' : '',
                 ]"
                 v-html="link.label"

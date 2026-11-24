@@ -42,13 +42,25 @@ function submit(): void {
 
         <div class="grid gap-2">
             <Label for="name">Nosaukums</Label>
-            <Input id="name" v-model="form.name" placeholder="Datubāzu sistēmas" required />
+            <Input
+                id="name"
+                v-model="form.name"
+                placeholder="Datubāzu sistēmas"
+                required
+            />
             <InputError :message="form.errors.name" />
         </div>
 
         <div class="grid gap-2">
             <Label for="credits">Kredītpunkti</Label>
-            <Input id="credits" v-model.number="form.credits" type="number" min="1" max="60" required />
+            <Input
+                id="credits"
+                v-model.number="form.credits"
+                type="number"
+                min="1"
+                max="60"
+                required
+            />
             <InputError :message="form.errors.credits" />
         </div>
 
@@ -60,7 +72,11 @@ function submit(): void {
                 class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm"
             >
                 <option value="">Bez semestra</option>
-                <option v-for="semester in semesters" :key="semester.id" :value="semester.id">
+                <option
+                    v-for="semester in semesters"
+                    :key="semester.id"
+                    :value="semester.id"
+                >
                     {{ semester.name }}
                 </option>
             </select>
@@ -69,7 +85,12 @@ function submit(): void {
 
         <div class="grid gap-2">
             <Label for="color">Krāsa</Label>
-            <Input id="color" v-model="form.color" type="color" class="h-10 w-20 p-1" />
+            <Input
+                id="color"
+                v-model="form.color"
+                type="color"
+                class="h-10 w-20 p-1"
+            />
             <InputError :message="form.errors.color" />
         </div>
 

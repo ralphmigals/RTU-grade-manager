@@ -24,7 +24,7 @@ class Course extends Model
     /** @use HasFactory<CourseFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'user_id',
         'semester_id',
@@ -68,7 +68,7 @@ class Course extends Model
     /**
      * Get the assessments attached to this course.
      *
-     * @return HasMany<Assessment>
+     * @return HasMany<Assessment, $this>
      */
     public function assessments(): HasMany
     {
@@ -78,7 +78,7 @@ class Course extends Model
     /**
      * Get the tasks attached to this course.
      *
-     * @return HasMany<Task>
+     * @return HasMany<Task, $this>
      */
     public function tasks(): HasMany
     {

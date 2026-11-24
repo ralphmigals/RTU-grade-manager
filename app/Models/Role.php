@@ -17,13 +17,13 @@ class Role extends Model
     /** @use HasFactory<RoleFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['name', 'label'];
 
     /**
      * Get the users assigned to this role.
      *
-     * @return HasMany<User>
+     * @return HasMany<User, $this>
      */
     public function users(): HasMany
     {

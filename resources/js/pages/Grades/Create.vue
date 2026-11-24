@@ -27,7 +27,10 @@ defineProps<{
     <Head title="Jauna atzīme" />
 
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <PageHeading title="Jauna atzīme" description="Pievieno kontroldarba, mājasdarba vai ieskaites rezultātu.">
+        <PageHeading
+            title="Jauna atzīme"
+            description="Pievieno kontroldarba, mājasdarba vai ieskaites rezultātu."
+        >
             <template #actions>
                 <Button as-child variant="outline">
                     <Link :href="index()">Atpakaļ</Link>
@@ -35,7 +38,9 @@ defineProps<{
             </template>
         </PageHeading>
 
-        <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6">
+        <div
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6"
+        >
             <AssessmentForm :courses="courses" :types="types" />
         </div>
     </div>

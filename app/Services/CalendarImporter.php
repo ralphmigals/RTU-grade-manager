@@ -150,7 +150,7 @@ class CalendarImporter
         foreach (['!Ymd\THis', '!Y-m-d\TH:i:sP', '!Y-m-d H:i:s'] as $format) {
             $date = CarbonImmutable::createFromFormat($format, $value, $timezone);
 
-            if ($date !== false) {
+            if ($date instanceof CarbonImmutable) {
                 return $date;
             }
         }

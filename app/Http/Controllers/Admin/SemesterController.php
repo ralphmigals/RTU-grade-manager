@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreSemesterRequest;
 use App\Http\Requests\Admin\UpdateSemesterRequest;
 use App\Models\Semester;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,7 +33,7 @@ class SemesterController extends Controller
     /**
      * Store a newly created semester.
      */
-    public function store(StoreSemesterRequest $request)
+    public function store(StoreSemesterRequest $request): RedirectResponse
     {
         Semester::create($request->validated());
 
@@ -62,7 +63,7 @@ class SemesterController extends Controller
     /**
      * Update the specified semester.
      */
-    public function update(UpdateSemesterRequest $request, Semester $semester)
+    public function update(UpdateSemesterRequest $request, Semester $semester): RedirectResponse
     {
         $semester->update($request->validated());
 
@@ -72,7 +73,7 @@ class SemesterController extends Controller
     /**
      * Remove the specified semester.
      */
-    public function destroy(Semester $semester)
+    public function destroy(Semester $semester): RedirectResponse
     {
         if ($semester->courses()->exists()) {
             return redirect()->back()->withErrors(['semester' => 'Semestri nevar dzēst, jo tas tiek izmantots.']);

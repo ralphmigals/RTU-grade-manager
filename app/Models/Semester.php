@@ -20,7 +20,7 @@ class Semester extends Model
     /** @use HasFactory<SemesterFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['name', 'starts_on', 'ends_on', 'is_active'];
 
     /**
@@ -40,7 +40,7 @@ class Semester extends Model
     /**
      * Get the courses belonging to this semester.
      *
-     * @return HasMany<Course>
+     * @return HasMany<Course, $this>
      */
     public function courses(): HasMany
     {
@@ -50,7 +50,7 @@ class Semester extends Model
     /**
      * Get the study plans belonging to this semester.
      *
-     * @return HasMany<StudyPlan>
+     * @return HasMany<StudyPlan, $this>
      */
     public function studyPlans(): HasMany
     {

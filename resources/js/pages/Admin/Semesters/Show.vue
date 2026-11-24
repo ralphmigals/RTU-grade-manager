@@ -31,23 +31,33 @@ const props = defineProps<{ semester: Semester }>();
                     <Link :href="SemesterController.index.url()">Atpakaļ</Link>
                 </Button>
                 <Button as-child>
-                    <Link :href="SemesterController.edit.url(props.semester.id)">Labot</Link>
+                    <Link :href="SemesterController.edit.url(props.semester.id)"
+                        >Labot</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
 
-        <dl class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6">
+        <dl
+            class="grid gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:grid-cols-2 sm:p-6"
+        >
             <div>
                 <dt class="text-xs text-muted-foreground">Sākums</dt>
-                <dd class="mt-1 text-sm">{{ formatDate(props.semester.starts_on) }}</dd>
+                <dd class="mt-1 text-sm">
+                    {{ formatDate(props.semester.starts_on) }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Beigas</dt>
-                <dd class="mt-1 text-sm">{{ formatDate(props.semester.ends_on) }}</dd>
+                <dd class="mt-1 text-sm">
+                    {{ formatDate(props.semester.ends_on) }}
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-muted-foreground">Statuss</dt>
-                <dd class="mt-1 text-sm">{{ props.semester.is_active ? 'Aktīvs' : 'Neaktīvs' }}</dd>
+                <dd class="mt-1 text-sm">
+                    {{ props.semester.is_active ? 'Aktīvs' : 'Neaktīvs' }}
+                </dd>
             </div>
         </dl>
     </div>

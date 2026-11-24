@@ -48,7 +48,12 @@ function submit(): void {
     <form class="space-y-5" @submit.prevent="submit">
         <div class="grid gap-2">
             <Label for="title">Uzdevuma nosaukums</Label>
-            <Input id="title" v-model="form.title" placeholder="Mājasdarbs #4" required />
+            <Input
+                id="title"
+                v-model="form.title"
+                placeholder="Mājasdarbs #4"
+                required
+            />
             <InputError :message="form.errors.title" />
         </div>
 
@@ -62,7 +67,11 @@ function submit(): void {
                     required
                 >
                     <option value="" disabled>Izvēlies kursu</option>
-                    <option v-for="course in courses" :key="course.id" :value="course.id">
+                    <option
+                        v-for="course in courses"
+                        :key="course.id"
+                        :value="course.id"
+                    >
                         {{ course.code }} — {{ course.name }}
                     </option>
                 </select>
@@ -77,7 +86,11 @@ function submit(): void {
                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm"
                 >
                     <option value="">Nav saistīts</option>
-                    <option v-for="assessment in assessments" :key="assessment.id" :value="assessment.id">
+                    <option
+                        v-for="assessment in assessments"
+                        :key="assessment.id"
+                        :value="assessment.id"
+                    >
                         {{ assessment.title }}
                     </option>
                 </select>
@@ -116,7 +129,11 @@ function submit(): void {
 
             <div class="grid gap-2">
                 <Label for="due_at">Termiņš</Label>
-                <Input id="due_at" v-model="form.due_at" type="datetime-local" />
+                <Input
+                    id="due_at"
+                    v-model="form.due_at"
+                    type="datetime-local"
+                />
                 <InputError :message="form.errors.due_at" />
             </div>
         </div>

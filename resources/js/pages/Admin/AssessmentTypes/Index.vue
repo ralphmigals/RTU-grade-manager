@@ -14,7 +14,10 @@ defineOptions({
         breadcrumbs: [
             { title: 'Pārskats', href: dashboard() },
             { title: 'Administrācija', href: adminDashboard() },
-            { title: 'Vērtējuma veidi', href: AssessmentTypeController.index.url() },
+            {
+                title: 'Vērtējuma veidi',
+                href: AssessmentTypeController.index.url(),
+            },
         ],
     },
 });
@@ -40,7 +43,9 @@ function removeType(type: AssessmentType): void {
         >
             <template #actions>
                 <Button as-child>
-                    <Link :href="AssessmentTypeController.create.url()">Jauns veids</Link>
+                    <Link :href="AssessmentTypeController.create.url()"
+                        >Jauns veids</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
@@ -48,7 +53,9 @@ function removeType(type: AssessmentType): void {
         <div class="rounded-xl border border-border/70 bg-card shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[560px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Nosaukums</th>
                             <th class="px-4 py-3">Slug</th>
@@ -58,21 +65,55 @@ function removeType(type: AssessmentType): void {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="type in props.types" :key="type.id" class="hover:bg-muted/40">
-                            <td class="px-4 py-3 font-medium">{{ type.name }}</td>
-                            <td class="px-4 py-3 font-mono text-xs text-muted-foreground">{{ type.slug }}</td>
+                        <tr
+                            v-for="type in props.types"
+                            :key="type.id"
+                            class="hover:bg-muted/40"
+                        >
+                            <td class="px-4 py-3 font-medium">
+                                {{ type.name }}
+                            </td>
+                            <td
+                                class="px-4 py-3 font-mono text-xs text-muted-foreground"
+                            >
+                                {{ type.slug }}
+                            </td>
                             <td class="px-4 py-3">
-                                <Badge :variant="type.grading_mode === 'pass_fail' ? 'secondary' : 'default'">
-                                    {{ type.grading_mode === 'pass_fail' ? 'Ieskaite' : 'Punkti' }}
+                                <Badge
+                                    :variant="
+                                        type.grading_mode === 'pass_fail'
+                                            ? 'secondary'
+                                            : 'default'
+                                    "
+                                >
+                                    {{
+                                        type.grading_mode === 'pass_fail'
+                                            ? 'Ieskaite'
+                                            : 'Punkti'
+                                    }}
                                 </Badge>
                             </td>
-                            <td class="px-4 py-3">{{ type.assessments_count ?? 0 }}</td>
+                            <td class="px-4 py-3">
+                                {{ type.assessments_count ?? 0 }}
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-1">
                                     <Button as-child variant="ghost" size="sm">
-                                        <Link :href="AssessmentTypeController.edit.url(type.id)">Labot</Link>
+                                        <Link
+                                            :href="
+                                                AssessmentTypeController.edit.url(
+                                                    type.id,
+                                                )
+                                            "
+                                            >Labot</Link
+                                        >
                                     </Button>
-                                    <Button variant="ghost" size="sm" @click="removeType(type)">Dzēst</Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        @click="removeType(type)"
+                                        >Dzēst</Button
+                                    >
                                 </div>
                             </td>
                         </tr>

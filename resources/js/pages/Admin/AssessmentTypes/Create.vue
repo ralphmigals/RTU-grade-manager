@@ -12,7 +12,10 @@ defineOptions({
         breadcrumbs: [
             { title: 'Pārskats', href: dashboard() },
             { title: 'Administrācija', href: adminDashboard() },
-            { title: 'Vērtējuma veidi', href: AssessmentTypeController.index.url() },
+            {
+                title: 'Vērtējuma veidi',
+                href: AssessmentTypeController.index.url(),
+            },
         ],
     },
 });
@@ -25,12 +28,16 @@ defineOptions({
         <PageHeading title="Jauns vērtējuma veids">
             <template #actions>
                 <Button as-child variant="outline">
-                    <Link :href="AssessmentTypeController.index.url()">Atpakaļ</Link>
+                    <Link :href="AssessmentTypeController.index.url()"
+                        >Atpakaļ</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
 
-        <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6">
+        <div
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6"
+        >
             <AssessmentTypeForm />
         </div>
     </div>

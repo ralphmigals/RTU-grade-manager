@@ -31,25 +31,44 @@ function submit(): void {
     <form class="space-y-5" @submit.prevent="submit">
         <div class="grid gap-2">
             <Label for="name">Nosaukums</Label>
-            <Input id="name" v-model="form.name" placeholder="2026/27 · 1. semestris" required />
+            <Input
+                id="name"
+                v-model="form.name"
+                placeholder="2026/27 · 1. semestris"
+                required
+            />
             <InputError :message="form.errors.name" />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-2">
                 <Label for="starts_on">Sākums</Label>
-                <Input id="starts_on" v-model="form.starts_on" type="date" required />
+                <Input
+                    id="starts_on"
+                    v-model="form.starts_on"
+                    type="date"
+                    required
+                />
                 <InputError :message="form.errors.starts_on" />
             </div>
             <div class="grid gap-2">
                 <Label for="ends_on">Beigas</Label>
-                <Input id="ends_on" v-model="form.ends_on" type="date" required />
+                <Input
+                    id="ends_on"
+                    v-model="form.ends_on"
+                    type="date"
+                    required
+                />
                 <InputError :message="form.errors.ends_on" />
             </div>
         </div>
 
         <label class="flex items-center gap-2 text-sm">
-            <input v-model="form.is_active" type="checkbox" class="rounded border-input" />
+            <input
+                v-model="form.is_active"
+                type="checkbox"
+                class="rounded border-input"
+            />
             Aktīvais semestris
         </label>
         <InputError :message="form.errors.is_active" />

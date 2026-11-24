@@ -29,7 +29,9 @@ export function formatScore(value?: number | null): string {
         return '—';
     }
 
-    return new Intl.NumberFormat('lv-LV', { maximumFractionDigits: 2 }).format(value);
+    return new Intl.NumberFormat('lv-LV', { maximumFractionDigits: 2 }).format(
+        value,
+    );
 }
 
 export function toDateTimeLocal(value?: string | null): string {

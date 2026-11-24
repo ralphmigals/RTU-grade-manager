@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateAssessmentRequest;
 use App\Models\Assessment;
 use App\Models\AssessmentType;
 use App\Models\Course;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -58,7 +59,7 @@ class AssessmentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreAssessmentRequest $request)
+    public function store(StoreAssessmentRequest $request): RedirectResponse
     {
         Assessment::create([
             ...$request->validated(),
@@ -98,7 +99,7 @@ class AssessmentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAssessmentRequest $request, Assessment $assessment)
+    public function update(UpdateAssessmentRequest $request, Assessment $assessment): RedirectResponse
     {
         $this->authorize('update', $assessment);
 
@@ -110,7 +111,7 @@ class AssessmentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Assessment $assessment)
+    public function destroy(Assessment $assessment): RedirectResponse
     {
         $this->authorize('delete', $assessment);
 

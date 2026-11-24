@@ -27,7 +27,12 @@ type AdminUser = User & {
 };
 
 defineProps<{
-    counts: { users: number; courses: number; assessments: number; events: number };
+    counts: {
+        users: number;
+        courses: number;
+        assessments: number;
+        events: number;
+    };
     users: AdminUser[];
 }>();
 </script>
@@ -38,7 +43,10 @@ defineProps<{
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <FlashMessage />
 
-        <PageHeading title="Administrācija" description="Sistēmas pārskats un pamatdatu pārvaldība.">
+        <PageHeading
+            title="Administrācija"
+            description="Sistēmas pārskats un pamatdatu pārvaldība."
+        >
             <template #actions>
                 <Button as-child variant="outline">
                     <Link :href="assessmentTypesIndex()">Vērtējuma veidi</Link>
@@ -59,11 +67,15 @@ defineProps<{
             <StatCard label="Kalendāra notikumi" :value="counts.events" />
         </section>
 
-        <section class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5">
+        <section
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-5"
+        >
             <h2 class="mb-4 text-base font-semibold">Pēdējie lietotāji</h2>
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[560px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-3 py-2">Vārds</th>
                             <th class="px-3 py-2">E-pasts</th>
@@ -73,10 +85,18 @@ defineProps<{
                     </thead>
                     <tbody class="divide-y divide-border/70">
                         <tr v-for="user in users" :key="user.id">
-                            <td class="px-3 py-2 font-medium">{{ user.name }}</td>
-                            <td class="px-3 py-2 text-muted-foreground">{{ user.email }}</td>
-                            <td class="px-3 py-2">{{ user.role?.label ?? '—' }}</td>
-                            <td class="px-3 py-2">{{ user.courses_count ?? 0 }}</td>
+                            <td class="px-3 py-2 font-medium">
+                                {{ user.name }}
+                            </td>
+                            <td class="px-3 py-2 text-muted-foreground">
+                                {{ user.email }}
+                            </td>
+                            <td class="px-3 py-2">
+                                {{ user.role?.label ?? '—' }}
+                            </td>
+                            <td class="px-3 py-2">
+                                {{ user.courses_count ?? 0 }}
+                            </td>
                         </tr>
                     </tbody>
                 </table>

@@ -19,7 +19,7 @@ class StudyPlanCourse extends Model
     /** @use HasFactory<StudyPlanCourseFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['study_plan_id', 'course_id', 'planned_credits', 'status'];
 
     /**

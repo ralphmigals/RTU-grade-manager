@@ -27,7 +27,10 @@ defineProps<{
     <Head title="Jauns uzdevums" />
 
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <PageHeading title="Jauns uzdevums" description="Pievieno mājasdarbu ar termiņu un prioritāti.">
+        <PageHeading
+            title="Jauns uzdevums"
+            description="Pievieno mājasdarbu ar termiņu un prioritāti."
+        >
             <template #actions>
                 <Button as-child variant="outline">
                     <Link :href="index()">Atpakaļ</Link>
@@ -35,7 +38,9 @@ defineProps<{
             </template>
         </PageHeading>
 
-        <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6">
+        <div
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6"
+        >
             <TaskForm :courses="courses" :assessments="assessments" />
         </div>
     </div>

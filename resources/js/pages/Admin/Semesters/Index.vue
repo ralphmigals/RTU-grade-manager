@@ -37,10 +37,15 @@ function removeSemester(semester: Semester): void {
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <FlashMessage />
 
-        <PageHeading title="Semestri" description="Pārvaldi mācību semestrus un to datumus.">
+        <PageHeading
+            title="Semestri"
+            description="Pārvaldi mācību semestrus un to datumus."
+        >
             <template #actions>
                 <Button as-child>
-                    <Link :href="SemesterController.create.url()">Jauns semestris</Link>
+                    <Link :href="SemesterController.create.url()"
+                        >Jauns semestris</Link
+                    >
                 </Button>
             </template>
         </PageHeading>
@@ -48,7 +53,9 @@ function removeSemester(semester: Semester): void {
         <div class="rounded-xl border border-border/70 bg-card shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[600px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Nosaukums</th>
                             <th class="px-4 py-3">No</th>
@@ -58,21 +65,53 @@ function removeSemester(semester: Semester): void {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="semester in props.semesters" :key="semester.id" class="hover:bg-muted/40">
-                            <td class="px-4 py-3 font-medium">{{ semester.name }}</td>
-                            <td class="px-4 py-3">{{ formatDate(semester.starts_on) }}</td>
-                            <td class="px-4 py-3">{{ formatDate(semester.ends_on) }}</td>
+                        <tr
+                            v-for="semester in props.semesters"
+                            :key="semester.id"
+                            class="hover:bg-muted/40"
+                        >
+                            <td class="px-4 py-3 font-medium">
+                                {{ semester.name }}
+                            </td>
                             <td class="px-4 py-3">
-                                <Badge :variant="semester.is_active ? 'default' : 'secondary'">
-                                    {{ semester.is_active ? 'Aktīvs' : 'Neaktīvs' }}
+                                {{ formatDate(semester.starts_on) }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ formatDate(semester.ends_on) }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <Badge
+                                    :variant="
+                                        semester.is_active
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        semester.is_active
+                                            ? 'Aktīvs'
+                                            : 'Neaktīvs'
+                                    }}
                                 </Badge>
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-1">
                                     <Button as-child variant="ghost" size="sm">
-                                        <Link :href="SemesterController.edit.url(semester.id)">Labot</Link>
+                                        <Link
+                                            :href="
+                                                SemesterController.edit.url(
+                                                    semester.id,
+                                                )
+                                            "
+                                            >Labot</Link
+                                        >
                                     </Button>
-                                    <Button variant="ghost" size="sm" @click="removeSemester(semester)">Dzēst</Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        @click="removeSemester(semester)"
+                                        >Dzēst</Button
+                                    >
                                 </div>
                             </td>
                         </tr>

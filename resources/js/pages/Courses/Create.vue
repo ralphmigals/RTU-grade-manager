@@ -25,7 +25,10 @@ defineProps<{ semesters: Semester[] }>();
     <Head title="Jauns kurss" />
 
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <PageHeading title="Jauns kurss" description="Pievieno kursu, kuram sekosi visa semestra garumā.">
+        <PageHeading
+            title="Jauns kurss"
+            description="Pievieno kursu, kuram sekosi visa semestra garumā."
+        >
             <template #actions>
                 <Button as-child variant="outline">
                     <Link :href="index()">Atpakaļ</Link>
@@ -33,7 +36,9 @@ defineProps<{ semesters: Semester[] }>();
             </template>
         </PageHeading>
 
-        <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6">
+        <div
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6"
+        >
             <CourseForm :semesters="semesters" />
         </div>
     </div>

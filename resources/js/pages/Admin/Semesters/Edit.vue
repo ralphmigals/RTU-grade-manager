@@ -33,7 +33,9 @@ defineProps<{ semester: Semester }>();
             </template>
         </PageHeading>
 
-        <div class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6">
+        <div
+            class="rounded-xl border border-border/70 bg-card p-4 shadow-xs sm:p-6"
+        >
             <SemesterForm :semester="semester" />
         </div>
     </div>

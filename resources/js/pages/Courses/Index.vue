@@ -53,7 +53,9 @@ function removeCourse(course: Course): void {
 
             <div v-else class="overflow-x-auto">
                 <table class="w-full min-w-[640px] text-sm">
-                    <thead class="border-b border-border/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <thead
+                        class="border-b border-border/70 text-left text-xs tracking-wide text-muted-foreground uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Kods</th>
                             <th class="px-4 py-3">Nosaukums</th>
@@ -64,12 +66,18 @@ function removeCourse(course: Course): void {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border/70">
-                        <tr v-for="course in props.courses" :key="course.id" class="hover:bg-muted/40">
+                        <tr
+                            v-for="course in props.courses"
+                            :key="course.id"
+                            class="hover:bg-muted/40"
+                        >
                             <td class="px-4 py-3 font-medium">
                                 <span class="inline-flex items-center gap-2">
                                     <span
                                         class="size-3 rounded-full"
-                                        :style="{ backgroundColor: course.color }"
+                                        :style="{
+                                            backgroundColor: course.color,
+                                        }"
                                     />
                                     {{ course.code }}
                                 </span>
@@ -79,16 +87,36 @@ function removeCourse(course: Course): void {
                                 {{ course.semester?.name ?? '—' }}
                             </td>
                             <td class="px-4 py-3">{{ course.credits }}</td>
-                            <td class="px-4 py-3">{{ course.assessments_count ?? 0 }}</td>
+                            <td class="px-4 py-3">
+                                {{ course.assessments_count ?? 0 }}
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-1">
                                     <Button as-child variant="ghost" size="sm">
-                                        <Link :href="CourseController.show.url(course.id)">Skatīt</Link>
+                                        <Link
+                                            :href="
+                                                CourseController.show.url(
+                                                    course.id,
+                                                )
+                                            "
+                                            >Skatīt</Link
+                                        >
                                     </Button>
                                     <Button as-child variant="ghost" size="sm">
-                                        <Link :href="CourseController.edit.url(course.id)">Labot</Link>
+                                        <Link
+                                            :href="
+                                                CourseController.edit.url(
+                                                    course.id,
+                                                )
+                                            "
+                                            >Labot</Link
+                                        >
                                     </Button>
-                                    <Button variant="ghost" size="sm" @click="removeCourse(course)">
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        @click="removeCourse(course)"
+                                    >
                                         Dzēst
                                     </Button>
                                 </div>

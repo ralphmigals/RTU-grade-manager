@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreAssessmentTypeRequest;
 use App\Http\Requests\Admin\UpdateAssessmentTypeRequest;
 use App\Models\AssessmentType;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,7 +33,7 @@ class AssessmentTypeController extends Controller
     /**
      * Store a newly created type.
      */
-    public function store(StoreAssessmentTypeRequest $request)
+    public function store(StoreAssessmentTypeRequest $request): RedirectResponse
     {
         AssessmentType::create($request->validated());
 
@@ -62,7 +63,7 @@ class AssessmentTypeController extends Controller
     /**
      * Update the specified type.
      */
-    public function update(UpdateAssessmentTypeRequest $request, AssessmentType $assessmentType)
+    public function update(UpdateAssessmentTypeRequest $request, AssessmentType $assessmentType): RedirectResponse
     {
         $assessmentType->update($request->validated());
 
@@ -72,7 +73,7 @@ class AssessmentTypeController extends Controller
     /**
      * Remove the specified type.
      */
-    public function destroy(AssessmentType $assessmentType)
+    public function destroy(AssessmentType $assessmentType): RedirectResponse
     {
         if ($assessmentType->assessments()->exists()) {
             return redirect()->back()->withErrors(['type' => 'Veidu nevar dzēst, jo tas tiek izmantots.']);

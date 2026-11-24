@@ -22,7 +22,7 @@ class CalendarSource extends Model
     /** @use HasFactory<CalendarSourceFactory> */
     use HasFactory;
 
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = ['user_id', 'name', 'source_type', 'imported_at'];
 
     /**
@@ -51,7 +51,7 @@ class CalendarSource extends Model
     /**
      * Get the imported events.
      *
-     * @return HasMany<CalendarEvent>
+     * @return HasMany<CalendarEvent, $this>
      */
     public function events(): HasMany
     {

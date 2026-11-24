@@ -59,12 +59,16 @@ function removePlan(plan: StudyPlan): void {
             >
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <h2 class="text-base font-semibold text-foreground">{{ plan.name }}</h2>
+                        <h2 class="text-base font-semibold text-foreground">
+                            {{ plan.name }}
+                        </h2>
                         <p class="text-xs text-muted-foreground">
                             {{ plan.semester?.name ?? 'Bez semestra' }}
                         </p>
                     </div>
-                    <Badge variant="secondary">{{ plan.courses.length }} kursi</Badge>
+                    <Badge variant="secondary"
+                        >{{ plan.courses.length }} kursi</Badge
+                    >
                 </div>
 
                 <ul class="mt-4 flex-1 space-y-2 text-sm">
@@ -73,22 +77,35 @@ function removePlan(plan: StudyPlan): void {
                         :key="course.id"
                         class="flex items-center justify-between gap-3 rounded-md bg-muted/40 px-3 py-2"
                     >
-                        <span class="truncate">{{ course.code }} — {{ course.name }}</span>
-                        <span class="shrink-0 text-xs text-muted-foreground">{{ course.credits }} KP</span>
+                        <span class="truncate"
+                            >{{ course.code }} — {{ course.name }}</span
+                        >
+                        <span class="shrink-0 text-xs text-muted-foreground"
+                            >{{ course.credits }} KP</span
+                        >
                     </li>
-                    <li v-if="plan.courses.length === 0" class="text-sm text-muted-foreground">
+                    <li
+                        v-if="plan.courses.length === 0"
+                        class="text-sm text-muted-foreground"
+                    >
                         Plānā vēl nav kursu.
                     </li>
                 </ul>
 
                 <div class="mt-4 flex flex-wrap gap-1">
                     <Button as-child variant="ghost" size="sm">
-                        <Link :href="StudyPlanController.show.url(plan.id)">Skatīt</Link>
+                        <Link :href="StudyPlanController.show.url(plan.id)"
+                            >Skatīt</Link
+                        >
                     </Button>
                     <Button as-child variant="ghost" size="sm">
-                        <Link :href="StudyPlanController.edit.url(plan.id)">Labot</Link>
+                        <Link :href="StudyPlanController.edit.url(plan.id)"
+                            >Labot</Link
+                        >
                     </Button>
-                    <Button variant="ghost" size="sm" @click="removePlan(plan)">Dzēst</Button>
+                    <Button variant="ghost" size="sm" @click="removePlan(plan)"
+                        >Dzēst</Button
+                    >
                 </div>
             </article>
         </div>
